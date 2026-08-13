@@ -1,11 +1,13 @@
-# amd-ai-sample
-Sample AI project running on AMD GPU with ROCm Platform, created for AMD AI Developer Program application.
+import torch
 
-## Environment
-- OS: Ubuntu
-- GPU: AMD Radeon GPU
-- Framework: PyTorch (ROCm version)
+def check_amd_rocm():
+    print("ROCm CUDA available:", torch.cuda.is_available())
+    if torch.cuda.is_available():
+        print("Detected AMD GPU:", torch.cuda.get_device_name(0))
+        # Simple GPU computation test
+        tensor_a = torch.rand((2048, 2048)).cuda()
+        tensor_b = tensor_a @ tensor_a.T
+        print("AMD GPU calculation completed successfully.")
 
-## Installation
-```bash
-pip install torch --index-url https://download.pytorch.org/whl/rocm6.2
+if __name__ == "__main__":
+    check_amd_rocm()
